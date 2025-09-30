@@ -1,0 +1,749 @@
+<html lang="en" class="platform--web"><head><title>Coin Wallet</title><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content=" default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://coin.space/ https://*.coin.space/ wss://*.walletconnect.org/ wss://*.walletconnect.com/ https://*.walletconnect.org/ https://*.walletconnect.com/ https://*.sentry.io; frame-src 'self' https://*.walletconnect.org/ https://*.walletconnect.com/; img-src 'self' https://coin.space/ https://*.coin.space/ https://www.gravatar.com/ data:; "><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0,viewport-fit=cover"><meta name="description" content="Coin Wallet works with any ERC20 / BEP20 / ARC20 / TRC20 tokens and supports the most popular cryptocurrencies — Bitcoin, Bitcoin Cash, Ethereum, Litecoin, XRP, Stellar, EOS, Dogecoin, Dash, Monero, Cardano, Solana and Binance Smart Chain."><meta name="format-detection" content="telephone=no"><meta name="format-detection" content="address=no"><meta name="apple-itunes-app" content="app-id=980719434"><link rel="apple-touch-icon" sizes="180x180" href="/wallet/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/wallet/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/wallet/favicon-16x16.png"><link rel="manifest" href="/wallet/site.webmanifest"><link rel="mask-icon" href="/wallet/safari-pinned-tab.svg" color="#000"><meta name="msapplication-TileColor" content="#2C3832"><meta name="theme-color" content="#2C3832"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Coin Wallet"><style>html{display:flex;min-height:100%;box-sizing:border-box;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;font-size:16px;font-weight:400;letter-spacing:.01em;line-height:1.5;-webkit-text-size-adjust:none;-moz-text-size-adjust:none;text-size-adjust:none}html.platform--ios{min-height:100vh}body{background-color:#fff}@media (min-width:992px){body{background-color:#f6f8fa}}body,html{overflow:hidden;width:100%;height:100%;padding:0;margin:0}*,::after,::before{box-sizing:inherit;outline:0;-webkit-tap-highlight-color:transparent}*{scrollbar-width:thin}@media (min-width:992px){*{scrollbar-width:auto}}button,input,select{display:block;padding:0;border:none;margin:0;background:0 0;color:inherit;cursor:pointer;font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit}a{color:#01842e;cursor:pointer;text-decoration:none}@media (pointer:fine){a:hover{color:#017027}}a:active{color:#016323}img,svg{display:block}.error{height:100%}.error__container{display:flex;height:100%;flex-direction:column;align-items:center;padding:2.5rem 1.5rem;padding:2.5rem max(1.5rem,env(safe-area-inset-right)) 2.5rem max(1.5rem,env(safe-area-inset-left));background-color:#2c3832;overflow-y:auto}.error__frame{display:flex;width:100%;flex-direction:column;flex-grow:1;align-items:center;margin-bottom:4rem}@media (min-width:992px){.error__frame{justify-content:center}}.error__logo-wrapper{display:flex;flex-direction:column;flex-grow:1;justify-content:center;margin-bottom:4rem}@media (min-width:992px){.error__logo-wrapper{flex-grow:0}}.error__logo{width:10rem}.error__error{display:flex;width:100%;flex-direction:column;text-align:center}@media (min-width:992px){.error__error{width:auto;width:25rem}}.error__title{font-size:1.5rem;letter-spacing:0;line-height:1.2;font-weight:500;margin-bottom:1rem;color:#fff}.error__message{font-size:1.125rem;letter-spacing:.01em;line-height:1.5;color:#fff}.error__copyright{font-size:.75rem;letter-spacing:.03em;line-height:1.5;color:#fff}.noscript{display:flex;width:100%;height:100%;flex-direction:column;justify-content:center;gap:1rem;text-align:center}.noscript__title{font-size:1.5rem;letter-spacing:0;line-height:1.2;font-weight:500}.noscript__message{font-size:1.125rem;letter-spacing:.01em;line-height:1.5}</style><script type="module" crossorigin="" src="/wallet/assets/js/main-c38f44ff.js"></script><link rel="modulepreload" crossorigin="" href="/wallet/assets/js/index-3a0ad744.js"><link rel="stylesheet" href="/wallet/assets/css/index-e7e2eddc.css"><link rel="modulepreload" as="script" crossorigin="" href="/wallet/assets/js/@coinspace/cs-bitcoin-wallet-1762a49d.js"><link rel="modulepreload" as="script" crossorigin="" href="/wallet/assets/js/micro-packed-fb74585a.js"><link rel="modulepreload" as="script" crossorigin="" href="/wallet/assets/js/secp256k1-8e177cf6.js"><link rel="modulepreload" as="script" crossorigin="" href="/wallet/assets/js/@scure/bip32-4228b554.js"><link rel="modulepreload" as="script" crossorigin="" href="/wallet/assets/js/@coinspace/cs-evm-wallet-76dcbd94.js"><link rel="modulepreload" as="script" crossorigin="" href="/wallet/assets/js/sha3-35120631.js"><link rel="modulepreload" as="script" crossorigin="" href="/wallet/assets/js/sha512-2022806b.js"><link rel="modulepreload" as="script" crossorigin="" href="/wallet/assets/js/CsPriceChartApex-8170b922.js"><link rel="stylesheet" href="/wallet/assets/css/CsPriceChartApex-d079c1d8.css"><style id="apexcharts-css">@keyframes opaque {
+  0% {
+    opacity: 0
+  }
+
+  to {
+    opacity: 1
+  }
+}
+
+@keyframes resizeanim {
+
+  0%,
+  to {
+    opacity: 0
+  }
+}
+
+.apexcharts-canvas {
+  position: relative;
+  direction: ltr !important;
+  user-select: none
+}
+
+.apexcharts-canvas ::-webkit-scrollbar {
+  -webkit-appearance: none;
+  width: 6px
+}
+
+.apexcharts-canvas ::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, .5);
+  box-shadow: 0 0 1px rgba(255, 255, 255, .5);
+  -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, .5)
+}
+
+.apexcharts-inner {
+  position: relative
+}
+
+.apexcharts-text tspan {
+  font-family: inherit
+}
+
+rect.legend-mouseover-inactive,
+.legend-mouseover-inactive rect,
+.legend-mouseover-inactive path,
+.legend-mouseover-inactive circle,
+.legend-mouseover-inactive line,
+.legend-mouseover-inactive text.apexcharts-yaxis-title-text,
+.legend-mouseover-inactive text.apexcharts-yaxis-label {
+  transition: .15s ease all;
+  opacity: .2
+}
+
+.apexcharts-legend-text {
+  padding-left: 15px;
+  margin-left: -15px;
+}
+
+.apexcharts-series-collapsed {
+  opacity: 0
+}
+
+.apexcharts-tooltip {
+  border-radius: 5px;
+  box-shadow: 2px 2px 6px -4px #999;
+  cursor: default;
+  font-size: 14px;
+  left: 62px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 12;
+  transition: .15s ease all
+}
+
+.apexcharts-tooltip.apexcharts-active {
+  opacity: 1;
+  transition: .15s ease all
+}
+
+.apexcharts-tooltip.apexcharts-theme-light {
+  border: 1px solid #e3e3e3;
+  background: rgba(255, 255, 255, .96)
+}
+
+.apexcharts-tooltip.apexcharts-theme-dark {
+  color: #fff;
+  background: rgba(30, 30, 30, .8)
+}
+
+.apexcharts-tooltip * {
+  font-family: inherit
+}
+
+.apexcharts-tooltip-title {
+  padding: 6px;
+  font-size: 15px;
+  margin-bottom: 4px
+}
+
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-title {
+  background: #eceff1;
+  border-bottom: 1px solid #ddd
+}
+
+.apexcharts-tooltip.apexcharts-theme-dark .apexcharts-tooltip-title {
+  background: rgba(0, 0, 0, .7);
+  border-bottom: 1px solid #333
+}
+
+.apexcharts-tooltip-text-goals-value,
+.apexcharts-tooltip-text-y-value,
+.apexcharts-tooltip-text-z-value {
+  display: inline-block;
+  margin-left: 5px;
+  font-weight: 600
+}
+
+.apexcharts-tooltip-text-goals-label:empty,
+.apexcharts-tooltip-text-goals-value:empty,
+.apexcharts-tooltip-text-y-label:empty,
+.apexcharts-tooltip-text-y-value:empty,
+.apexcharts-tooltip-text-z-value:empty,
+.apexcharts-tooltip-title:empty {
+  display: none
+}
+
+.apexcharts-tooltip-text-goals-label,
+.apexcharts-tooltip-text-goals-value {
+  padding: 6px 0 5px
+}
+
+.apexcharts-tooltip-goals-group,
+.apexcharts-tooltip-text-goals-label,
+.apexcharts-tooltip-text-goals-value {
+  display: flex
+}
+
+.apexcharts-tooltip-text-goals-label:not(:empty),
+.apexcharts-tooltip-text-goals-value:not(:empty) {
+  margin-top: -6px
+}
+
+.apexcharts-tooltip-marker {
+  display: inline-block;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 16px;
+  margin-right: 4px;
+  text-align: center;
+  vertical-align: middle;
+  color: inherit;
+}
+
+.apexcharts-tooltip-marker::before {
+  content: "";
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  color: currentcolor;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-size: 26px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 14px;
+  font-weight: 900;
+}
+
+.apexcharts-tooltip-marker[shape="circle"]::before {
+  content: "\25CF";
+}
+
+.apexcharts-tooltip-marker[shape="square"]::before,
+.apexcharts-tooltip-marker[shape="rect"]::before {
+  content: "\25A0";
+  transform: translate(-1px, -2px);
+}
+
+.apexcharts-tooltip-marker[shape="line"]::before {
+  content: "\2500";
+}
+
+.apexcharts-tooltip-marker[shape="diamond"]::before {
+  content: "\25C6";
+  font-size: 28px;
+}
+
+.apexcharts-tooltip-marker[shape="triangle"]::before {
+  content: "\25B2";
+  font-size: 22px;
+}
+
+.apexcharts-tooltip-marker[shape="cross"]::before {
+  content: "\2715";
+  font-size: 18px;
+}
+
+.apexcharts-tooltip-marker[shape="plus"]::before {
+  content: "\2715";
+  transform: rotate(45deg) translate(-1px, -1px);
+  font-size: 18px;
+}
+
+.apexcharts-tooltip-marker[shape="star"]::before {
+  content: "\2605";
+  font-size: 18px;
+}
+
+.apexcharts-tooltip-marker[shape="sparkle"]::before {
+  content: "\2726";
+  font-size: 20px;
+}
+
+.apexcharts-tooltip-series-group {
+  padding: 0 10px;
+  display: none;
+  text-align: left;
+  justify-content: left;
+  align-items: center
+}
+
+.apexcharts-tooltip-series-group.apexcharts-active .apexcharts-tooltip-marker {
+  opacity: 1
+}
+
+.apexcharts-tooltip-series-group.apexcharts-active,
+.apexcharts-tooltip-series-group:last-child {
+  padding-bottom: 4px
+}
+
+.apexcharts-tooltip-y-group {
+  padding: 6px 0 5px
+}
+
+.apexcharts-custom-tooltip,
+.apexcharts-tooltip-box {
+  padding: 4px 8px
+}
+
+.apexcharts-tooltip-boxPlot {
+  display: flex;
+  flex-direction: column-reverse
+}
+
+.apexcharts-tooltip-box>div {
+  margin: 4px 0
+}
+
+.apexcharts-tooltip-box span.value {
+  font-weight: 700
+}
+
+.apexcharts-tooltip-rangebar {
+  padding: 5px 8px
+}
+
+.apexcharts-tooltip-rangebar .category {
+  font-weight: 600;
+  color: #777
+}
+
+.apexcharts-tooltip-rangebar .series-name {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 5px
+}
+
+.apexcharts-xaxistooltip,
+.apexcharts-yaxistooltip {
+  opacity: 0;
+  pointer-events: none;
+  color: #373d3f;
+  font-size: 13px;
+  text-align: center;
+  border-radius: 2px;
+  position: absolute;
+  z-index: 10;
+  background: #eceff1;
+  border: 1px solid #90a4ae
+}
+
+.apexcharts-xaxistooltip {
+  padding: 9px 10px;
+  transition: .15s ease all
+}
+
+.apexcharts-xaxistooltip.apexcharts-theme-dark {
+  background: rgba(0, 0, 0, .7);
+  border: 1px solid rgba(0, 0, 0, .5);
+  color: #fff
+}
+
+.apexcharts-xaxistooltip:after,
+.apexcharts-xaxistooltip:before {
+  left: 50%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none
+}
+
+.apexcharts-xaxistooltip:after {
+  border-color: transparent;
+  border-width: 6px;
+  margin-left: -6px
+}
+
+.apexcharts-xaxistooltip:before {
+  border-color: transparent;
+  border-width: 7px;
+  margin-left: -7px
+}
+
+.apexcharts-xaxistooltip-bottom:after,
+.apexcharts-xaxistooltip-bottom:before {
+  bottom: 100%
+}
+
+.apexcharts-xaxistooltip-top:after,
+.apexcharts-xaxistooltip-top:before {
+  top: 100%
+}
+
+.apexcharts-xaxistooltip-bottom:after {
+  border-bottom-color: #eceff1
+}
+
+.apexcharts-xaxistooltip-bottom:before {
+  border-bottom-color: #90a4ae
+}
+
+.apexcharts-xaxistooltip-bottom.apexcharts-theme-dark:after,
+.apexcharts-xaxistooltip-bottom.apexcharts-theme-dark:before {
+  border-bottom-color: rgba(0, 0, 0, .5)
+}
+
+.apexcharts-xaxistooltip-top:after {
+  border-top-color: #eceff1
+}
+
+.apexcharts-xaxistooltip-top:before {
+  border-top-color: #90a4ae
+}
+
+.apexcharts-xaxistooltip-top.apexcharts-theme-dark:after,
+.apexcharts-xaxistooltip-top.apexcharts-theme-dark:before {
+  border-top-color: rgba(0, 0, 0, .5)
+}
+
+.apexcharts-xaxistooltip.apexcharts-active {
+  opacity: 1;
+  transition: .15s ease all
+}
+
+.apexcharts-yaxistooltip {
+  padding: 4px 10px
+}
+
+.apexcharts-yaxistooltip.apexcharts-theme-dark {
+  background: rgba(0, 0, 0, .7);
+  border: 1px solid rgba(0, 0, 0, .5);
+  color: #fff
+}
+
+.apexcharts-yaxistooltip:after,
+.apexcharts-yaxistooltip:before {
+  top: 50%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none
+}
+
+.apexcharts-yaxistooltip:after {
+  border-color: transparent;
+  border-width: 6px;
+  margin-top: -6px
+}
+
+.apexcharts-yaxistooltip:before {
+  border-color: transparent;
+  border-width: 7px;
+  margin-top: -7px
+}
+
+.apexcharts-yaxistooltip-left:after,
+.apexcharts-yaxistooltip-left:before {
+  left: 100%
+}
+
+.apexcharts-yaxistooltip-right:after,
+.apexcharts-yaxistooltip-right:before {
+  right: 100%
+}
+
+.apexcharts-yaxistooltip-left:after {
+  border-left-color: #eceff1
+}
+
+.apexcharts-yaxistooltip-left:before {
+  border-left-color: #90a4ae
+}
+
+.apexcharts-yaxistooltip-left.apexcharts-theme-dark:after,
+.apexcharts-yaxistooltip-left.apexcharts-theme-dark:before {
+  border-left-color: rgba(0, 0, 0, .5)
+}
+
+.apexcharts-yaxistooltip-right:after {
+  border-right-color: #eceff1
+}
+
+.apexcharts-yaxistooltip-right:before {
+  border-right-color: #90a4ae
+}
+
+.apexcharts-yaxistooltip-right.apexcharts-theme-dark:after,
+.apexcharts-yaxistooltip-right.apexcharts-theme-dark:before {
+  border-right-color: rgba(0, 0, 0, .5)
+}
+
+.apexcharts-yaxistooltip.apexcharts-active {
+  opacity: 1
+}
+
+.apexcharts-yaxistooltip-hidden {
+  display: none
+}
+
+.apexcharts-xcrosshairs,
+.apexcharts-ycrosshairs {
+  pointer-events: none;
+  opacity: 0;
+  transition: .15s ease all
+}
+
+.apexcharts-xcrosshairs.apexcharts-active,
+.apexcharts-ycrosshairs.apexcharts-active {
+  opacity: 1;
+  transition: .15s ease all
+}
+
+.apexcharts-ycrosshairs-hidden {
+  opacity: 0
+}
+
+.apexcharts-selection-rect {
+  cursor: move
+}
+
+.svg_select_shape {
+  stroke-width: 1;
+  stroke-dasharray: 10 10;
+  stroke: black;
+  stroke-opacity: 0.1;
+  pointer-events: none;
+  fill: none;
+}
+
+.svg_select_handle {
+  stroke-width: 3;
+  stroke: black;
+  fill: none;
+}
+
+.svg_select_handle_r {
+  cursor: e-resize;
+}
+
+.svg_select_handle_l {
+  cursor: w-resize;
+}
+
+.apexcharts-svg.apexcharts-zoomable.hovering-zoom {
+  cursor: crosshair
+}
+
+.apexcharts-svg.apexcharts-zoomable.hovering-pan {
+  cursor: move
+}
+
+.apexcharts-menu-icon,
+.apexcharts-pan-icon,
+.apexcharts-reset-icon,
+.apexcharts-selection-icon,
+.apexcharts-toolbar-custom-icon,
+.apexcharts-zoom-icon,
+.apexcharts-zoomin-icon,
+.apexcharts-zoomout-icon {
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  line-height: 24px;
+  color: #6e8192;
+  text-align: center
+}
+
+.apexcharts-menu-icon svg,
+.apexcharts-reset-icon svg,
+.apexcharts-zoom-icon svg,
+.apexcharts-zoomin-icon svg,
+.apexcharts-zoomout-icon svg {
+  fill: #6e8192
+}
+
+.apexcharts-selection-icon svg {
+  fill: #444;
+  transform: scale(.76)
+}
+
+.apexcharts-theme-dark .apexcharts-menu-icon svg,
+.apexcharts-theme-dark .apexcharts-pan-icon svg,
+.apexcharts-theme-dark .apexcharts-reset-icon svg,
+.apexcharts-theme-dark .apexcharts-selection-icon svg,
+.apexcharts-theme-dark .apexcharts-toolbar-custom-icon svg,
+.apexcharts-theme-dark .apexcharts-zoom-icon svg,
+.apexcharts-theme-dark .apexcharts-zoomin-icon svg,
+.apexcharts-theme-dark .apexcharts-zoomout-icon svg {
+  fill: #f3f4f5
+}
+
+.apexcharts-canvas .apexcharts-reset-zoom-icon.apexcharts-selected svg,
+.apexcharts-canvas .apexcharts-selection-icon.apexcharts-selected svg,
+.apexcharts-canvas .apexcharts-zoom-icon.apexcharts-selected svg {
+  fill: #008ffb
+}
+
+.apexcharts-theme-light .apexcharts-menu-icon:hover svg,
+.apexcharts-theme-light .apexcharts-reset-icon:hover svg,
+.apexcharts-theme-light .apexcharts-selection-icon:not(.apexcharts-selected):hover svg,
+.apexcharts-theme-light .apexcharts-zoom-icon:not(.apexcharts-selected):hover svg,
+.apexcharts-theme-light .apexcharts-zoomin-icon:hover svg,
+.apexcharts-theme-light .apexcharts-zoomout-icon:hover svg {
+  fill: #333
+}
+
+.apexcharts-menu-icon,
+.apexcharts-selection-icon {
+  position: relative
+}
+
+.apexcharts-reset-icon {
+  margin-left: 5px
+}
+
+.apexcharts-menu-icon,
+.apexcharts-reset-icon,
+.apexcharts-zoom-icon {
+  transform: scale(.85)
+}
+
+.apexcharts-zoomin-icon,
+.apexcharts-zoomout-icon {
+  transform: scale(.7)
+}
+
+.apexcharts-zoomout-icon {
+  margin-right: 3px
+}
+
+.apexcharts-pan-icon {
+  transform: scale(.62);
+  position: relative;
+  left: 1px;
+  top: 0
+}
+
+.apexcharts-pan-icon svg {
+  fill: #fff;
+  stroke: #6e8192;
+  stroke-width: 2
+}
+
+.apexcharts-pan-icon.apexcharts-selected svg {
+  stroke: #008ffb
+}
+
+.apexcharts-pan-icon:not(.apexcharts-selected):hover svg {
+  stroke: #333
+}
+
+.apexcharts-toolbar {
+  position: absolute;
+  z-index: 11;
+  max-width: 176px;
+  text-align: right;
+  border-radius: 3px;
+  padding: 0 6px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center
+}
+
+.apexcharts-menu {
+  background: #fff;
+  position: absolute;
+  top: 100%;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 3px;
+  right: 10px;
+  opacity: 0;
+  min-width: 110px;
+  transition: .15s ease all;
+  pointer-events: none
+}
+
+.apexcharts-menu.apexcharts-menu-open {
+  opacity: 1;
+  pointer-events: all;
+  transition: .15s ease all
+}
+
+.apexcharts-menu-item {
+  padding: 6px 7px;
+  font-size: 12px;
+  cursor: pointer
+}
+
+.apexcharts-theme-light .apexcharts-menu-item:hover {
+  background: #eee
+}
+
+.apexcharts-theme-dark .apexcharts-menu {
+  background: rgba(0, 0, 0, .7);
+  color: #fff
+}
+
+@media screen and (min-width:768px) {
+  .apexcharts-canvas:hover .apexcharts-toolbar {
+    opacity: 1
+  }
+}
+
+.apexcharts-canvas .apexcharts-element-hidden,
+.apexcharts-datalabel.apexcharts-element-hidden,
+.apexcharts-hide .apexcharts-series-points {
+  opacity: 0;
+}
+
+.apexcharts-hidden-element-shown {
+  opacity: 1;
+  transition: 0.25s ease all;
+}
+
+.apexcharts-datalabel,
+.apexcharts-datalabel-label,
+.apexcharts-datalabel-value,
+.apexcharts-datalabels,
+.apexcharts-pie-label {
+  cursor: default;
+  pointer-events: none
+}
+
+.apexcharts-pie-label-delay {
+  opacity: 0;
+  animation-name: opaque;
+  animation-duration: .3s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease
+}
+
+.apexcharts-radialbar-label {
+  cursor: pointer;
+}
+
+.apexcharts-annotation-rect,
+.apexcharts-area-series .apexcharts-area,
+.apexcharts-gridline,
+.apexcharts-line,
+.apexcharts-point-annotation-label,
+.apexcharts-radar-series path:not(.apexcharts-marker),
+.apexcharts-radar-series polygon,
+.apexcharts-toolbar svg,
+.apexcharts-tooltip .apexcharts-marker,
+.apexcharts-xaxis-annotation-label,
+.apexcharts-yaxis-annotation-label,
+.apexcharts-zoom-rect,
+.no-pointer-events {
+  pointer-events: none
+}
+
+.apexcharts-tooltip-active .apexcharts-marker {
+  transition: .15s ease all
+}
+
+.apexcharts-radar-series .apexcharts-yaxis {
+  pointer-events: none;
+}
+
+.resize-triggers {
+  animation: 1ms resizeanim;
+  visibility: hidden;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden
+}
+
+.contract-trigger:before,
+.resize-triggers,
+.resize-triggers>div {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0
+}
+
+.resize-triggers>div {
+  height: 100%;
+  width: 100%;
+  background: #eee;
+  overflow: auto
+}
+
+.contract-trigger:before {
+  overflow: hidden;
+  width: 200%;
+  height: 200%
+}
+
+.apexcharts-bar-goals-markers {
+  pointer-events: none
+}
+
+.apexcharts-bar-shadows {
+  pointer-events: none
+}
+
+.apexcharts-rangebar-goals-markers {
+  pointer-events: none
+}</style></head><body><noscript><div class="noscript"><div class="noscript__title">JavaScript is needed</div><div class="noscript__message">Please enable it in your browser settings and refresh the page.</div></div></noscript><div id="app" data-v-app=""><div class="app-layout"><div class="cs-sidebar"><div class="cs-sidebar__navbar"><button type="button" class="cs-button"><!----><img class="cs-avatar cs-avatar--own cs-sidebar__avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cGF0aCBmaWxsPSIjZDNiYWU4IiBkPSJNMTIgMEwyNCAwTDI0IDEyWk0zNiAwTDM2IDEyTDI0IDEyWk0zNiA0OEwyNCA0OEwyNCAzNlpNMTUh9d3mZzWEozPksMvNiM4FQ7HeYKCFdG7gMTJMMTIgMjRaTTQ4IDEyTDQ4IDI0TDM2IDI0Wk00OCAzNkwzNiAzNkwzNiAyNFpNMCAzNkwwIDI0TDEyIDI0WiIvPjxwYXRoIGZpbGw9IiM3NTM4YTgiIGQ9Ik02IDBMMTIgNkw2IDEyTDAgNlpNNDggNkw0MiAxMkwzNiA2TUh9d3mZzWEozPksMvNiM4FQ7HeYKCFdG7Q4IDQyWk0wIDQyTDYgMzZMMTIgNDJMNiA0OFoiLz48cGF0aCBmaWxsPSIjYTUh9d3mZzWEozPksMvNiM4FQ7HeYKCFdG7gMTJaTTM2IDI0TDI3IDI0TDM2IDE4Wk0yNCAzNkwyNCAyN0wzMCAzNlpNMTIgMjRMMjEgMjRMMTIgMzBaIi8+PC9zdmc+" alt="Settings"></button><div class="cs-sidebar__portfolio-amount cs-sidebar__portfolio-amount--normal">$0.00</div><div class="cs-sidebar__portfolio-label">Portfolio value</div><div class="cs-sidebar__portfolio-change">0.00% (1 day) </div></div><div class="cs-sidebar__content"><div class="cs-crypto-list cs-sidebar__content-list"><div class="cs-crypto-list__header">Wallet</div><ul class="cs-crypto-list__list"><li class="cs-crypto-list__item"><div class="cs-crypto-logo cs-crypto-list__logo"><img loading="lazy" class="cs-crypto-logo__crypto" src="https://price.coin.space/logo/bitcoin.svg?ver=6.18.0" alt="Bitcoin"><!----></div><div class="cs-crypto-list__content"><div class="cs-crypto-list__title-container"><div class="cs-crypto-list__title">BTC</div><div class="cs-crypto-list__title" title="0">0</div></div><div class="cs-crypto-list__subtitle-container"><div title="Bitcoin" class="cs-crypto-list__subtitle">Bitcoin</div><!----></div><div class="cs-crypto-list__subtitle"><span>$109,357.00</span><span class="cs-crypto-list__change cs-crypto-list__change--negative">-0.07%</span></div></div><!----></li><li class="cs-crypto-list__item cs-crypto-list__item--selected"><div class="cs-crypto-logo cs-crypto-list__logo"><img loading="lazy" class="cs-crypto-logo__crypto" src="https://price.coin.space/logo/ethereum.svg?ver=6.18.0" alt="Ethereum"><!----></div><div class="cs-crypto-list__content"><div class="cs-crypto-list__title-container"><div class="cs-crypto-list__title">ETH</div><div class="cs-crypto-list__title" title="0">0</div></div><div class="cs-crypto-list__subtitle-container"><div title="Ethereum" class="cs-crypto-list__subtitle">Ethereum</div><!----></div><div class="cs-crypto-list__subtitle"><span>$3,992.05</span><span class="cs-crypto-list__change cs-crypto-list__change--positive">+0.76%</span></div></div><!----></li><li class="cs-crypto-list__item"><div class="cs-crypto-logo cs-crypto-list__logo"><img loading="lazy" class="cs-crypto-logo__crypto" src="https://price.coin.space/logo/tether.svg?ver=6.18.0" alt="Tether"><img loading="lazy" class="cs-crypto-logo__platform" src="https://price.coin.space/logo/ethereum.svg?ver=6.18.0" alt="Ethereum"></div><div class="cs-crypto-list__content"><div class="cs-crypto-list__title-container"><div class="cs-crypto-list__title">USDT</div><div class="cs-crypto-list__title" title="0">0</div></div><div class="cs-crypto-list__subtitle-container"><div title="Tether&nbsp;• Ethereum" class="cs-crypto-list__subtitle">Tether&nbsp;• Ethereum</div><!----></div><div class="cs-crypto-list__subtitle"><span>$1.00</span><span class="cs-crypto-list__change cs-crypto-list__change--negative">-0.08%</span></div></div><!----></li></ul></div><div class="cs-sidebar__add-crypto"><button type="button" class="cs-button cs-button--primary-link"><!----><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" stroke="#222" stroke-dasharray="2 3"></circle><path stroke="#222" stroke-linecap="round" stroke-linejoin="round" d="M12 6.373v11.24m5.625-5.62H6.375"></path></svg> Add crypto</button></div></div></div><div class="app-layout__content app-layout__content--active"><div class="cs-steps"><div class="main-layout"><div class="main-layout__navbar"><div class="cs-navbar"><div class="cs-navbar__action"><button type="button" class="cs-button cs-button--base cs-navbar-button" title="Back" aria-label="Back"><!----><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#222" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.25 12.274h15m-8.95 6.025-6.05-6.024L10.3 6.25"></path></svg></button></div><div class="cs-navbar__content"><div class="cs-navbar__title">Receive ETH</div><div class="cs-navbar__description">Ethereum</div></div><div class="cs-navbar__action"></div></div></div><div class="main-layout__container" data-transition=""><div class="main-layout__content main-layout__content--narrow"><!----><div class="crypto-receive-step-index__qr-wrapper"><!----><div class="crypto-receive-step-index__qr"><!--?xml version="1.0" standalone="yes"?-->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 256 256">
+  <rect x="0" y="0" width="256" height="256" style="fill:#ffffff;shape-rendering:crispEdges;"></rect>
+  <path x="0" y="0" style="fill:#000000;shape-rendering:crispEdges;" d="M0,0 V7.76 H7.76 V0 H0 Z M7.76,0 V7.76 H15.52 V0 H7.76 Z M15.52,0 V7.76 H23.27 V0 H15.52 Z M23.27,0 V7.76 H31.03 V0 H23.27 Z M31.03,0 V7.76 H38.79 V0 H31.03 Z M38.79,0 V7.76 H46.55 V0 H38.79 Z M46.55,0 V7.76 H54.30 V0 H46.55 Z M62.06,0 V7.76 H69.82 V0 H62.06 Z M77.58,0 V7.76 H85.33 V0 H77.58 Z M93.09,0 V7.76 H100.85 V0 H93.09 Z M100.85,0 V7.76 H108.61 V0 H100.85 Z M108.61,0 V7.76 H116.36 V0 H108.61 Z M116.36,0 V7.76 H124.12 V0 H116.36 Z M124.12,0 V7.76 H131.88 V0 H124.12 Z M131.88,0 V7.76 H139.64 V0 H131.88 Z M147.39,0 V7.76 H155.15 V0 H147.39 Z M155.15,0 V7.76 H162.91 V0 H155.15 Z M162.91,0 V7.76 H170.67 V0 H162.91 Z M170.67,0 V7.76 H178.42 V0 H170.67 Z M178.42,0 V7.76 H186.18 V0 H178.42 Z M186.18,0 V7.76 H193.94 V0 H186.18 Z M201.70,0 V7.76 H209.45 V0 H201.70 Z M209.45,0 V7.76 H217.21 V0 H209.45 Z M217.21,0 V7.76 H224.97 V0 H217.21 Z M224.97,0 V7.76 H232.73 V0 H224.97 Z M232.73,0 V7.76 H240.48 V0 H232.73 Z M240.48,0 V7.76 H248.24 V0 H240.48 Z M248.24,0 V7.76 H256 V0 H248.24 Z M0,7.76 V15.52 H7.76 V7.76 H0 Z M46.55,7.76 V15.52 H54.30 V7.76 H46.55 Z M85.33,7.76 V15.52 H93.09 V7.76 H85.33 Z M93.09,7.76 V15.52 H100.85 V7.76 H93.09 Z M108.61,7.76 V15.52 H116.36 V7.76 H108.61 Z M116.36,7.76 V15.52 H124.12 V7.76 H116.36 Z M124.12,7.76 V15.52 H131.88 V7.76 H124.12 Z M147.39,7.76 V15.52 H155.15 V7.76 H147.39 Z M162.91,7.76 V15.52 H170.67 V7.76 H162.91 Z M201.70,7.76 V15.52 H209.45 V7.76 H201.70 Z M248.24,7.76 V15.52 H256 V7.76 H248.24 Z M0,15.52 V23.27 H7.76 V15.52 H0 Z M15.52,15.52 V23.27 H23.27 V15.52 H15.52 Z M23.27,15.52 V23.27 H31.03 V15.52 H23.27 Z M31.03,15.52 V23.27 H38.79 V15.52 H31.03 Z M46.55,15.52 V23.27 H54.30 V15.52 H46.55 Z M62.06,15.52 V23.27 H69.82 V15.52 H62.06 Z M69.82,15.52 V23.27 H77.58 V15.52 H69.82 Z M77.58,15.52 V23.27 H85.33 V15.52 H77.58 Z M85.33,15.52 V23.27 H93.09 V15.52 H85.33 Z M93.09,15.52 V23.27 H100.85 V15.52 H93.09 Z M100.85,15.52 V23.27 H108.61 V15.52 H100.85 Z M108.61,15.52 V23.27 H116.36 V15.52 H108.61 Z M131.88,15.52 V23.27 H139.64 V15.52 H131.88 Z M147.39,15.52 V23.27 H155.15 V15.52 H147.39 Z M170.67,15.52 V23.27 H178.42 V15.52 H170.67 Z M201.70,15.52 V23.27 H209.45 V15.52 H201.70 Z M217.21,15.52 V23.27 H224.97 V15.52 H217.21 Z M224.97,15.52 V23.27 H232.73 V15.52 H224.97 Z M232.73,15.52 V23.27 H240.48 V15.52 H232.73 Z M248.24,15.52 V23.27 H256 V15.52 H248.24 Z M0,23.27 V31.03 H7.76 V23.27 H0 Z M15.52,23.27 V31.03 H23.27 V23.27 H15.52 Z M23.27,23.27 V31.03 H31.03 V23.27 H23.27 Z M31.03,23.27 V31.03 H38.79 V23.27 H31.03 Z M46.55,23.27 V31.03 H54.30 V23.27 H46.55 Z M62.06,23.27 V31.03 H69.82 V23.27 H62.06 Z M69.82,23.27 V31.03 H77.58 V23.27 H69.82 Z M77.58,23.27 V31.03 H85.33 V23.27 H77.58 Z M85.33,23.27 V31.03 H93.09 V23.27 H85.33 Z M93.09,23.27 V31.03 H100.85 V23.27 H93.09 Z M100.85,23.27 V31.03 H108.61 V23.27 H100.85 Z M108.61,23.27 V31.03 H116.36 V23.27 H108.61 Z M116.36,23.27 V31.03 H124.12 V23.27 H116.36 Z M124.12,23.27 V31.03 H131.88 V23.27 H124.12 Z M131.88,23.27 V31.03 H139.64 V23.27 H131.88 Z M147.39,23.27 V31.03 H155.15 V23.27 H147.39 Z M155.15,23.27 V31.03 H162.91 V23.27 H155.15 Z M162.91,23.27 V31.03 H170.67 V23.27 H162.91 Z M170.67,23.27 V31.03 H178.42 V23.27 H170.67 Z M178.42,23.27 V31.03 H186.18 V23.27 H178.42 Z M186.18,23.27 V31.03 H193.94 V23.27 H186.18 Z M201.70,23.27 V31.03 H209.45 V23.27 H201.70 Z M217.21,23.27 V31.03 H224.97 V23.27 H217.21 Z M224.97,23.27 V31.03 H232.73 V23.27 H224.97 Z M232.73,23.27 V31.03 H240.48 V23.27 H232.73 Z M248.24,23.27 V31.03 H256 V23.27 H248.24 Z M0,31.03 V38.79 H7.76 V31.03 H0 Z M15.52,31.03 V38.79 H23.27 V31.03 H15.52 Z M23.27,31.03 V38.79 H31.03 V31.03 H23.27 Z M31.03,31.03 V38.79 H38.79 V31.03 H31.03 Z M46.55,31.03 V38.79 H54.30 V31.03 H46.55 Z M62.06,31.03 V38.79 H69.82 V31.03 H62.06 Z M69.82,31.03 V38.79 H77.58 V31.03 H69.82 Z M77.58,31.03 V38.79 H85.33 V31.03 H77.58 Z M93.09,31.03 V38.79 H100.85 V31.03 H93.09 Z M100.85,31.03 V38.79 H108.61 V31.03 H100.85 Z M108.61,31.03 V38.79 H116.36 V31.03 H108.61 Z M116.36,31.03 V38.79 H124.12 V31.03 H116.36 Z M139.64,31.03 V38.79 H147.39 V31.03 H139.64 Z M155.15,31.03 V38.79 H162.91 V31.03 H155.15 Z M162.91,31.03 V38.79 H170.67 V31.03 H162.91 Z M170.67,31.03 V38.79 H178.42 V31.03 H170.67 Z M186.18,31.03 V38.79 H193.94 V31.03 H186.18 Z M201.70,31.03 V38.79 H209.45 V31.03 H201.70 Z M217.21,31.03 V38.79 H224.97 V31.03 H217.21 Z M224.97,31.03 V38.79 H232.73 V31.03 H224.97 Z M232.73,31.03 V38.79 H240.48 V31.03 H232.73 Z M248.24,31.03 V38.79 H256 V31.03 H248.24 Z M0,38.79 V46.55 H7.76 V38.79 H0 Z M46.55,38.79 V46.55 H54.30 V38.79 H46.55 Z M62.06,38.79 V46.55 H69.82 V38.79 H62.06 Z M77.58,38.79 V46.55 H85.33 V38.79 H77.58 Z M93.09,38.79 V46.55 H100.85 V38.79 H93.09 Z M100.85,38.79 V46.55 H108.61 V38.79 H100.85 Z M116.36,38.79 V46.55 H124.12 V38.79 H116.36 Z M124.12,38.79 V46.55 H131.88 V38.79 H124.12 Z M139.64,38.79 V46.55 H147.39 V38.79 H139.64 Z M147.39,38.79 V46.55 H155.15 V38.79 H147.39 Z M162.91,38.79 V46.55 H170.67 V38.79 H162.91 Z M170.67,38.79 V46.55 H178.42 V38.79 H170.67 Z M186.18,38.79 V46.55 H193.94 V38.79 H186.18 Z M201.70,38.79 V46.55 H209.45 V38.79 H201.70 Z M248.24,38.79 V46.55 H256 V38.79 H248.24 Z M0,46.55 V54.30 H7.76 V46.55 H0 Z M7.76,46.55 V54.30 H15.52 V46.55 H7.76 Z M15.52,46.55 V54.30 H23.27 V46.55 H15.52 Z M23.27,46.55 V54.30 H31.03 V46.55 H23.27 Z M31.03,46.55 V54.30 H38.79 V46.55 H31.03 Z M38.79,46.55 V54.30 H46.55 V46.55 H38.79 Z M46.55,46.55 V54.30 H54.30 V46.55 H46.55 Z M62.06,46.55 V54.30 H69.82 V46.55 H62.06 Z M77.58,46.55 V54.30 H85.33 V46.55 H77.58 Z M93.09,46.55 V54.30 H100.85 V46.55 H93.09 Z M108.61,46.55 V54.30 H116.36 V46.55 H108.61 Z M124.12,46.55 V54.30 H131.88 V46.55 H124.12 Z M139.64,46.55 V54.30 H147.39 V46.55 H139.64 Z M155.15,46.55 V54.30 H162.91 V46.55 H155.15 Z M170.67,46.55 V54.30 H178.42 V46.55 H170.67 Z M186.18,46.55 V54.30 H193.94 V46.55 H186.18 Z M201.70,46.55 V54.30 H209.45 V46.55 H201.70 Z M209.45,46.55 V54.30 H217.21 V46.55 H209.45 Z M217.21,46.55 V54.30 H224.97 V46.55 H217.21 Z M224.97,46.55 V54.30 H232.73 V46.55 H224.97 Z M232.73,46.55 V54.30 H240.48 V46.55 H232.73 Z M240.48,46.55 V54.30 H248.24 V46.55 H240.48 Z M248.24,46.55 V54.30 H256 V46.55 H248.24 Z M85.33,54.30 V62.06 H93.09 V54.30 H85.33 Z M93.09,54.30 V62.06 H100.85 V54.30 H93.09 Z M108.61,54.30 V62.06 H116.36 V54.30 H108.61 Z M116.36,54.30 V62.06 H124.12 V54.30 H116.36 Z M147.39,54.30 V62.06 H155.15 V54.30 H147.39 Z M162.91,54.30 V62.06 H170.67 V54.30 H162.91 Z M170.67,54.30 V62.06 H178.42 V54.30 H170.67 Z M178.42,54.30 V62.06 H186.18 V54.30 H178.42 Z M186.18,54.30 V62.06 H193.94 V54.30 H186.18 Z M15.52,62.06 V69.82 H23.27 V62.06 H15.52 Z M23.27,62.06 V69.82 H31.03 V62.06 H23.27 Z M31.03,62.06 V69.82 H38.79 V62.06 H31.03 Z M38.79,62.06 V69.82 H46.55 V62.06 H38.79 Z M46.55,62.06 V69.82 H54.30 V62.06 H46.55 Z M54.30,62.06 V69.82 H62.06 V62.06 H54.30 Z M69.82,62.06 V69.82 H77.58 V62.06 H69.82 Z M77.58,62.06 V69.82 H85.33 V62.06 H77.58 Z M85.33,62.06 V69.82 H93.09 V62.06 H85.33 Z M93.09,62.06 V69.82 H100.85 V62.06 H93.09 Z M139.64,62.06 V69.82 H147.39 V62.06 H139.64 Z M147.39,62.06 V69.82 H155.15 V62.06 H147.39 Z M162.91,62.06 V69.82 H170.67 V62.06 H162.91 Z M170.67,62.06 V69.82 H178.42 V62.06 H170.67 Z M186.18,62.06 V69.82 H193.94 V62.06 H186.18 Z M193.94,62.06 V69.82 H201.70 V62.06 H193.94 Z M209.45,62.06 V69.82 H217.21 V62.06 H209.45 Z M217.21,62.06 V69.82 H224.97 V62.06 H217.21 Z M224.97,62.06 V69.82 H232.73 V62.06 H224.97 Z M232.73,62.06 V69.82 H240.48 V62.06 H232.73 Z M248.24,62.06 V69.82 H256 V62.06 H248.24 Z M0,69.82 V77.58 H7.76 V69.82 H0 Z M7.76,69.82 V77.58 H15.52 V69.82 H7.76 Z M15.52,69.82 V77.58 H23.27 V69.82 H15.52 Z M31.03,69.82 V77.58 H38.79 V69.82 H31.03 Z M54.30,69.82 V77.58 H62.06 V69.82 H54.30 Z M62.06,69.82 V77.58 H69.82 V69.82 H62.06 Z M77.58,69.82 V77.58 H85.33 V69.82 H77.58 Z M85.33,69.82 V77.58 H93.09 V69.82 H85.33 Z M93.09,69.82 V77.58 H100.85 V69.82 H93.09 Z M116.36,69.82 V77.58 H124.12 V69.82 H116.36 Z M147.39,69.82 V77.58 H155.15 V69.82 H147.39 Z M193.94,69.82 V77.58 H201.70 V69.82 H193.94 Z M209.45,69.82 V77.58 H217.21 V69.82 H209.45 Z M224.97,69.82 V77.58 H232.73 V69.82 H224.97 Z M240.48,69.82 V77.58 H248.24 V69.82 H240.48 Z M248.24,69.82 V77.58 H256 V69.82 H248.24 Z M31.03,77.58 V85.33 H38.79 V77.58 H31.03 Z M38.79,77.58 V85.33 H46.55 V77.58 H38.79 Z M46.55,77.58 V85.33 H54.30 V77.58 H46.55 Z M69.82,77.58 V85.33 H77.58 V77.58 H69.82 Z M93.09,77.58 V85.33 H100.85 V77.58 H93.09 Z M108.61,77.58 V85.33 H116.36 V77.58 H108.61 Z M124.12,77.58 V85.33 H131.88 V77.58 H124.12 Z M139.64,77.58 V85.33 H147.39 V77.58 H139.64 Z M155.15,77.58 V85.33 H162.91 V77.58 H155.15 Z M178.42,77.58 V85.33 H186.18 V77.58 H178.42 Z M186.18,77.58 V85.33 H193.94 V77.58 H186.18 Z M193.94,77.58 V85.33 H201.70 V77.58 H193.94 Z M209.45,77.58 V85.33 H217.21 V77.58 H209.45 Z M224.97,77.58 V85.33 H232.73 V77.58 H224.97 Z M232.73,77.58 V85.33 H240.48 V77.58 H232.73 Z M240.48,77.58 V85.33 H248.24 V77.58 H240.48 Z M0,85.33 V93.09 H7.76 V85.33 H0 Z M7.76,85.33 V93.09 H15.52 V85.33 H7.76 Z M15.52,85.33 V93.09 H23.27 V85.33 H15.52 Z M31.03,85.33 V93.09 H38.79 V85.33 H31.03 Z M38.79,85.33 V93.09 H46.55 V85.33 H38.79 Z M54.30,85.33 V93.09 H62.06 V85.33 H54.30 Z M69.82,85.33 V93.09 H77.58 V85.33 H69.82 Z M77.58,85.33 V93.09 H85.33 V85.33 H77.58 Z M93.09,85.33 V93.09 H100.85 V85.33 H93.09 Z M100.85,85.33 V93.09 H108.61 V85.33 H100.85 Z M116.36,85.33 V93.09 H124.12 V85.33 H116.36 Z M131.88,85.33 V93.09 H139.64 V85.33 H131.88 Z M139.64,85.33 V93.09 H147.39 V85.33 H139.64 Z M155.15,85.33 V93.09 H162.91 V85.33 H155.15 Z M162.91,85.33 V93.09 H170.67 V85.33 H162.91 Z M178.42,85.33 V93.09 H186.18 V85.33 H178.42 Z M224.97,85.33 V93.09 H232.73 V85.33 H224.97 Z M232.73,85.33 V93.09 H240.48 V85.33 H232.73 Z M240.48,85.33 V93.09 H248.24 V85.33 H240.48 Z M38.79,93.09 V100.85 H46.55 V93.09 H38.79 Z M46.55,93.09 V100.85 H54.30 V93.09 H46.55 Z M62.06,93.09 V100.85 H69.82 V93.09 H62.06 Z M69.82,93.09 V100.85 H77.58 V93.09 H69.82 Z M77.58,93.09 V100.85 H85.33 V93.09 H77.58 Z M116.36,93.09 V100.85 H124.12 V93.09 H116.36 Z M124.12,93.09 V100.85 H131.88 V93.09 H124.12 Z M131.88,93.09 V100.85 H139.64 V93.09 H131.88 Z M139.64,93.09 V100.85 H147.39 V93.09 H139.64 Z M147.39,93.09 V100.85 H155.15 V93.09 H147.39 Z M155.15,93.09 V100.85 H162.91 V93.09 H155.15 Z M186.18,93.09 V100.85 H193.94 V93.09 H186.18 Z M201.70,93.09 V100.85 H209.45 V93.09 H201.70 Z M209.45,93.09 V100.85 H217.21 V93.09 H209.45 Z M232.73,93.09 V100.85 H240.48 V93.09 H232.73 Z M240.48,93.09 V100.85 H248.24 V93.09 H240.48 Z M0,100.85 V108.61 H7.76 V100.85 H0 Z M7.76,100.85 V108.61 H15.52 V100.85 H7.76 Z M15.52,100.85 V108.61 H23.27 V100.85 H15.52 Z M62.06,100.85 V108.61 H69.82 V100.85 H62.06 Z M100.85,100.85 V108.61 H108.61 V100.85 H100.85 Z M124.12,100.85 V108.61 H131.88 V100.85 H124.12 Z M155.15,100.85 V108.61 H162.91 V100.85 H155.15 Z M162.91,100.85 V108.61 H170.67 V100.85 H162.91 Z M193.94,100.85 V108.61 H201.70 V100.85 H193.94 Z M201.70,100.85 V108.61 H209.45 V100.85 H201.70 Z M209.45,100.85 V108.61 H217.21 V100.85 H209.45 Z M232.73,100.85 V108.61 H240.48 V100.85 H232.73 Z M0,108.61 V116.36 H7.76 V108.61 H0 Z M7.76,108.61 V116.36 H15.52 V108.61 H7.76 Z M23.27,108.61 V116.36 H31.03 V108.61 H23.27 Z M46.55,108.61 V116.36 H54.30 V108.61 H46.55 Z M62.06,108.61 V116.36 H69.82 V108.61 H62.06 Z M85.33,108.61 V116.36 H93.09 V108.61 H85.33 Z M100.85,108.61 V116.36 H108.61 V108.61 H100.85 Z M116.36,108.61 V116.36 H124.12 V108.61 H116.36 Z M155.15,108.61 V116.36 H162.91 V108.61 H155.15 Z M162.91,108.61 V116.36 H170.67 V108.61 H162.91 Z M170.67,108.61 V116.36 H178.42 V108.61 H170.67 Z M178.42,108.61 V116.36 H186.18 V108.61 H178.42 Z M186.18,108.61 V116.36 H193.94 V108.61 H186.18 Z M201.70,108.61 V116.36 H209.45 V108.61 H201.70 Z M217.21,108.61 V116.36 H224.97 V108.61 H217.21 Z M232.73,108.61 V116.36 H240.48 V108.61 H232.73 Z M240.48,108.61 V116.36 H248.24 V108.61 H240.48 Z M248.24,108.61 V116.36 H256 V108.61 H248.24 Z M7.76,116.36 V124.12 H15.52 V116.36 H7.76 Z M23.27,116.36 V124.12 H31.03 V116.36 H23.27 Z M31.03,116.36 V124.12 H38.79 V116.36 H31.03 Z M38.79,116.36 V124.12 H46.55 V116.36 H38.79 Z M54.30,116.36 V124.12 H62.06 V116.36 H54.30 Z M62.06,116.36 V124.12 H69.82 V116.36 H62.06 Z M69.82,116.36 V124.12 H77.58 V116.36 H69.82 Z M77.58,116.36 V124.12 H85.33 V116.36 H77.58 Z M85.33,116.36 V124.12 H93.09 V116.36 H85.33 Z M100.85,116.36 V124.12 H108.61 V116.36 H100.85 Z M139.64,116.36 V124.12 H147.39 V116.36 H139.64 Z M147.39,116.36 V124.12 H155.15 V116.36 H147.39 Z M162.91,116.36 V124.12 H170.67 V116.36 H162.91 Z M170.67,116.36 V124.12 H178.42 V116.36 H170.67 Z M178.42,116.36 V124.12 H186.18 V116.36 H178.42 Z M186.18,116.36 V124.12 H193.94 V116.36 H186.18 Z M201.70,116.36 V124.12 H209.45 V116.36 H201.70 Z M217.21,116.36 V124.12 H224.97 V116.36 H217.21 Z M224.97,116.36 V124.12 H232.73 V116.36 H224.97 Z M7.76,124.12 V131.88 H15.52 V124.12 H7.76 Z M23.27,124.12 V131.88 H31.03 V124.12 H23.27 Z M38.79,124.12 V131.88 H46.55 V124.12 H38.79 Z M46.55,124.12 V131.88 H54.30 V124.12 H46.55 Z M69.82,124.12 V131.88 H77.58 V124.12 H69.82 Z M100.85,124.12 V131.88 H108.61 V124.12 H100.85 Z M116.36,124.12 V131.88 H124.12 V124.12 H116.36 Z M124.12,124.12 V131.88 H131.88 V124.12 H124.12 Z M139.64,124.12 V131.88 H147.39 V124.12 H139.64 Z M155.15,124.12 V131.88 H162.91 V124.12 H155.15 Z M170.67,124.12 V131.88 H178.42 V124.12 H170.67 Z M186.18,124.12 V131.88 H193.94 V124.12 H186.18 Z M224.97,124.12 V131.88 H232.73 V124.12 H224.97 Z M240.48,124.12 V131.88 H248.24 V124.12 H240.48 Z M248.24,124.12 V131.88 H256 V124.12 H248.24 Z M0,131.88 V139.64 H7.76 V131.88 H0 Z M7.76,131.88 V139.64 H15.52 V131.88 H7.76 Z M15.52,131.88 V139.64 H23.27 V131.88 H15.52 Z M38.79,131.88 V139.64 H46.55 V131.88 H38.79 Z M62.06,131.88 V139.64 H69.82 V131.88 H62.06 Z M131.88,131.88 V139.64 H139.64 V131.88 H131.88 Z M139.64,131.88 V139.64 H147.39 V131.88 H139.64 Z M147.39,131.88 V139.64 H155.15 V131.88 H147.39 Z M186.18,131.88 V139.64 H193.94 V131.88 H186.18 Z M248.24,131.88 V139.64 H256 V131.88 H248.24 Z M0,139.64 V147.39 H7.76 V139.64 H0 Z M15.52,139.64 V147.39 H23.27 V139.64 H15.52 Z M31.03,139.64 V147.39 H38.79 V139.64 H31.03 Z M46.55,139.64 V147.39 H54.30 V139.64 H46.55 Z M54.30,139.64 V147.39 H62.06 V139.64 H54.30 Z M62.06,139.64 V147.39 H69.82 V139.64 H62.06 Z M77.58,139.64 V147.39 H85.33 V139.64 H77.58 Z M93.09,139.64 V147.39 H100.85 V139.64 H93.09 Z M108.61,139.64 V147.39 H116.36 V139.64 H108.61 Z M116.36,139.64 V147.39 H124.12 V139.64 H116.36 Z M131.88,139.64 V147.39 H139.64 V139.64 H131.88 Z M147.39,139.64 V147.39 H155.15 V139.64 H147.39 Z M162.91,139.64 V147.39 H170.67 V139.64 H162.91 Z M178.42,139.64 V147.39 H186.18 V139.64 H178.42 Z M193.94,139.64 V147.39 H201.70 V139.64 H193.94 Z M201.70,139.64 V147.39 H209.45 V139.64 H201.70 Z M217.21,139.64 V147.39 H224.97 V139.64 H217.21 Z M248.24,139.64 V147.39 H256 V139.64 H248.24 Z M15.52,147.39 V155.15 H23.27 V147.39 H15.52 Z M69.82,147.39 V155.15 H77.58 V147.39 H69.82 Z M85.33,147.39 V155.15 H93.09 V147.39 H85.33 Z M108.61,147.39 V155.15 H116.36 V147.39 H108.61 Z M116.36,147.39 V155.15 H124.12 V147.39 H116.36 Z M124.12,147.39 V155.15 H131.88 V147.39 H124.12 Z M131.88,147.39 V155.15 H139.64 V147.39 H131.88 Z M155.15,147.39 V155.15 H162.91 V147.39 H155.15 Z M193.94,147.39 V155.15 H201.70 V147.39 H193.94 Z M232.73,147.39 V155.15 H240.48 V147.39 H232.73 Z M240.48,147.39 V155.15 H248.24 V147.39 H240.48 Z M248.24,147.39 V155.15 H256 V147.39 H248.24 Z M0,155.15 V162.91 H7.76 V155.15 H0 Z M7.76,155.15 V162.91 H15.52 V155.15 H7.76 Z M15.52,155.15 V162.91 H23.27 V155.15 H15.52 Z M23.27,155.15 V162.91 H31.03 V155.15 H23.27 Z M38.79,155.15 V162.91 H46.55 V155.15 H38.79 Z M46.55,155.15 V162.91 H54.30 V155.15 H46.55 Z M62.06,155.15 V162.91 H69.82 V155.15 H62.06 Z M77.58,155.15 V162.91 H85.33 V155.15 H77.58 Z M100.85,155.15 V162.91 H108.61 V155.15 H100.85 Z M116.36,155.15 V162.91 H124.12 V155.15 H116.36 Z M131.88,155.15 V162.91 H139.64 V155.15 H131.88 Z M155.15,155.15 V162.91 H162.91 V155.15 H155.15 Z M170.67,155.15 V162.91 H178.42 V155.15 H170.67 Z M186.18,155.15 V162.91 H193.94 V155.15 H186.18 Z M201.70,155.15 V162.91 H209.45 V155.15 H201.70 Z M209.45,155.15 V162.91 H217.21 V155.15 H209.45 Z M224.97,155.15 V162.91 H232.73 V155.15 H224.97 Z M240.48,155.15 V162.91 H248.24 V155.15 H240.48 Z M248.24,155.15 V162.91 H256 V155.15 H248.24 Z M23.27,162.91 V170.67 H31.03 V162.91 H23.27 Z M31.03,162.91 V170.67 H38.79 V162.91 H31.03 Z M38.79,162.91 V170.67 H46.55 V162.91 H38.79 Z M54.30,162.91 V170.67 H62.06 V162.91 H54.30 Z M62.06,162.91 V170.67 H69.82 V162.91 H62.06 Z M69.82,162.91 V170.67 H77.58 V162.91 H69.82 Z M77.58,162.91 V170.67 H85.33 V162.91 H77.58 Z M85.33,162.91 V170.67 H93.09 V162.91 H85.33 Z M93.09,162.91 V170.67 H100.85 V162.91 H93.09 Z M100.85,162.91 V170.67 H108.61 V162.91 H100.85 Z M108.61,162.91 V170.67 H116.36 V162.91 H108.61 Z M116.36,162.91 V170.67 H124.12 V162.91 H116.36 Z M155.15,162.91 V170.67 H162.91 V162.91 H155.15 Z M162.91,162.91 V170.67 H170.67 V162.91 H162.91 Z M170.67,162.91 V170.67 H178.42 V162.91 H170.67 Z M178.42,162.91 V170.67 H186.18 V162.91 H178.42 Z M193.94,162.91 V170.67 H201.70 V162.91 H193.94 Z M201.70,162.91 V170.67 H209.45 V162.91 H201.70 Z M209.45,162.91 V170.67 H217.21 V162.91 H209.45 Z M217.21,162.91 V170.67 H224.97 V162.91 H217.21 Z M224.97,162.91 V170.67 H232.73 V162.91 H224.97 Z M240.48,162.91 V170.67 H248.24 V162.91 H240.48 Z M0,170.67 V178.42 H7.76 V170.67 H0 Z M7.76,170.67 V178.42 H15.52 V170.67 H7.76 Z M23.27,170.67 V178.42 H31.03 V170.67 H23.27 Z M38.79,170.67 V178.42 H46.55 V170.67 H38.79 Z M46.55,170.67 V178.42 H54.30 V170.67 H46.55 Z M54.30,170.67 V178.42 H62.06 V170.67 H54.30 Z M62.06,170.67 V178.42 H69.82 V170.67 H62.06 Z M85.33,170.67 V178.42 H93.09 V170.67 H85.33 Z M100.85,170.67 V178.42 H108.61 V170.67 H100.85 Z M108.61,170.67 V178.42 H116.36 V170.67 H108.61 Z M116.36,170.67 V178.42 H124.12 V170.67 H116.36 Z M124.12,170.67 V178.42 H131.88 V170.67 H124.12 Z M139.64,170.67 V178.42 H147.39 V170.67 H139.64 Z M155.15,170.67 V178.42 H162.91 V170.67 H155.15 Z M170.67,170.67 V178.42 H178.42 V170.67 H170.67 Z M178.42,170.67 V178.42 H186.18 V170.67 H178.42 Z M193.94,170.67 V178.42 H201.70 V170.67 H193.94 Z M209.45,170.67 V178.42 H217.21 V170.67 H209.45 Z M224.97,170.67 V178.42 H232.73 V170.67 H224.97 Z M232.73,170.67 V178.42 H240.48 V170.67 H232.73 Z M240.48,170.67 V178.42 H248.24 V170.67 H240.48 Z M0,178.42 V186.18 H7.76 V178.42 H0 Z M69.82,178.42 V186.18 H77.58 V178.42 H69.82 Z M85.33,178.42 V186.18 H93.09 V178.42 H85.33 Z M108.61,178.42 V186.18 H116.36 V178.42 H108.61 Z M116.36,178.42 V186.18 H124.12 V178.42 H116.36 Z M124.12,178.42 V186.18 H131.88 V178.42 H124.12 Z M131.88,178.42 V186.18 H139.64 V178.42 H131.88 Z M201.70,178.42 V186.18 H209.45 V178.42 H201.70 Z M209.45,178.42 V186.18 H217.21 V178.42 H209.45 Z M224.97,178.42 V186.18 H232.73 V178.42 H224.97 Z M232.73,178.42 V186.18 H240.48 V178.42 H232.73 Z M240.48,178.42 V186.18 H248.24 V178.42 H240.48 Z M0,186.18 V193.94 H7.76 V186.18 H0 Z M15.52,186.18 V193.94 H23.27 V186.18 H15.52 Z M31.03,186.18 V193.94 H38.79 V186.18 H31.03 Z M46.55,186.18 V193.94 H54.30 V186.18 H46.55 Z M54.30,186.18 V193.94 H62.06 V186.18 H54.30 Z M62.06,186.18 V193.94 H69.82 V186.18 H62.06 Z M85.33,186.18 V193.94 H93.09 V186.18 H85.33 Z M93.09,186.18 V193.94 H100.85 V186.18 H93.09 Z M108.61,186.18 V193.94 H116.36 V186.18 H108.61 Z M124.12,186.18 V193.94 H131.88 V186.18 H124.12 Z M155.15,186.18 V193.94 H162.91 V186.18 H155.15 Z M162.91,186.18 V193.94 H170.67 V186.18 H162.91 Z M178.42,186.18 V193.94 H186.18 V186.18 H178.42 Z M186.18,186.18 V193.94 H193.94 V186.18 H186.18 Z M193.94,186.18 V193.94 H201.70 V186.18 H193.94 Z M201.70,186.18 V193.94 H209.45 V186.18 H201.70 Z M209.45,186.18 V193.94 H217.21 V186.18 H209.45 Z M217.21,186.18 V193.94 H224.97 V186.18 H217.21 Z M232.73,186.18 V193.94 H240.48 V186.18 H232.73 Z M248.24,186.18 V193.94 H256 V186.18 H248.24 Z M69.82,193.94 V201.70 H77.58 V193.94 H69.82 Z M100.85,193.94 V201.70 H108.61 V193.94 H100.85 Z M131.88,193.94 V201.70 H139.64 V193.94 H131.88 Z M162.91,193.94 V201.70 H170.67 V193.94 H162.91 Z M170.67,193.94 V201.70 H178.42 V193.94 H170.67 Z M186.18,193.94 V201.70 H193.94 V193.94 H186.18 Z M217.21,193.94 V201.70 H224.97 V193.94 H217.21 Z M232.73,193.94 V201.70 H240.48 V193.94 H232.73 Z M240.48,193.94 V201.70 H248.24 V193.94 H240.48 Z M0,201.70 V209.45 H7.76 V201.70 H0 Z M7.76,201.70 V209.45 H15.52 V201.70 H7.76 Z M15.52,201.70 V209.45 H23.27 V201.70 H15.52 Z M23.27,201.70 V209.45 H31.03 V201.70 H23.27 Z M31.03,201.70 V209.45 H38.79 V201.70 H31.03 Z M38.79,201.70 V209.45 H46.55 V201.70 H38.79 Z M46.55,201.70 V209.45 H54.30 V201.70 H46.55 Z M62.06,201.70 V209.45 H69.82 V201.70 H62.06 Z M69.82,201.70 V209.45 H77.58 V201.70 H69.82 Z M85.33,201.70 V209.45 H93.09 V201.70 H85.33 Z M100.85,201.70 V209.45 H108.61 V201.70 H100.85 Z M108.61,201.70 V209.45 H116.36 V201.70 H108.61 Z M131.88,201.70 V209.45 H139.64 V201.70 H131.88 Z M162.91,201.70 V209.45 H170.67 V201.70 H162.91 Z M178.42,201.70 V209.45 H186.18 V201.70 H178.42 Z M186.18,201.70 V209.45 H193.94 V201.70 H186.18 Z M201.70,201.70 V209.45 H209.45 V201.70 H201.70 Z M217.21,201.70 V209.45 H224.97 V201.70 H217.21 Z M232.73,201.70 V209.45 H240.48 V201.70 H232.73 Z M0,209.45 V217.21 H7.76 V209.45 H0 Z M46.55,209.45 V217.21 H54.30 V209.45 H46.55 Z M62.06,209.45 V217.21 H69.82 V209.45 H62.06 Z M69.82,209.45 V217.21 H77.58 V209.45 H69.82 Z M85.33,209.45 V217.21 H93.09 V209.45 H85.33 Z M100.85,209.45 V217.21 H108.61 V209.45 H100.85 Z M108.61,209.45 V217.21 H116.36 V209.45 H108.61 Z M116.36,209.45 V217.21 H124.12 V209.45 H116.36 Z M124.12,209.45 V217.21 H131.88 V209.45 H124.12 Z M162.91,209.45 V217.21 H170.67 V209.45 H162.91 Z M186.18,209.45 V217.21 H193.94 V209.45 H186.18 Z M217.21,209.45 V217.21 H224.97 V209.45 H217.21 Z M232.73,209.45 V217.21 H240.48 V209.45 H232.73 Z M240.48,209.45 V217.21 H248.24 V209.45 H240.48 Z M0,217.21 V224.97 H7.76 V217.21 H0 Z M15.52,217.21 V224.97 H23.27 V217.21 H15.52 Z M23.27,217.21 V224.97 H31.03 V217.21 H23.27 Z M31.03,217.21 V224.97 H38.79 V217.21 H31.03 Z M46.55,217.21 V224.97 H54.30 V217.21 H46.55 Z M62.06,217.21 V224.97 H69.82 V217.21 H62.06 Z M77.58,217.21 V224.97 H85.33 V217.21 H77.58 Z M93.09,217.21 V224.97 H100.85 V217.21 H93.09 Z M124.12,217.21 V224.97 H131.88 V217.21 H124.12 Z M155.15,217.21 V224.97 H162.91 V217.21 H155.15 Z M170.67,217.21 V224.97 H178.42 V217.21 H170.67 Z M186.18,217.21 V224.97 H193.94 V217.21 H186.18 Z M193.94,217.21 V224.97 H201.70 V217.21 H193.94 Z M201.70,217.21 V224.97 H209.45 V217.21 H201.70 Z M209.45,217.21 V224.97 H217.21 V217.21 H209.45 Z M217.21,217.21 V224.97 H224.97 V217.21 H217.21 Z M224.97,217.21 V224.97 H232.73 V217.21 H224.97 Z M240.48,217.21 V224.97 H248.24 V217.21 H240.48 Z M0,224.97 V232.73 H7.76 V224.97 H0 Z M15.52,224.97 V232.73 H23.27 V224.97 H15.52 Z M23.27,224.97 V232.73 H31.03 V224.97 H23.27 Z M31.03,224.97 V232.73 H38.79 V224.97 H31.03 Z M46.55,224.97 V232.73 H54.30 V224.97 H46.55 Z M62.06,224.97 V232.73 H69.82 V224.97 H62.06 Z M93.09,224.97 V232.73 H100.85 V224.97 H93.09 Z M108.61,224.97 V232.73 H116.36 V224.97 H108.61 Z M124.12,224.97 V232.73 H131.88 V224.97 H124.12 Z M139.64,224.97 V232.73 H147.39 V224.97 H139.64 Z M155.15,224.97 V232.73 H162.91 V224.97 H155.15 Z M170.67,224.97 V232.73 H178.42 V224.97 H170.67 Z M178.42,224.97 V232.73 H186.18 V224.97 H178.42 Z M209.45,224.97 V232.73 H217.21 V224.97 H209.45 Z M232.73,224.97 V232.73 H240.48 V224.97 H232.73 Z M248.24,224.97 V232.73 H256 V224.97 H248.24 Z M0,232.73 V240.48 H7.76 V232.73 H0 Z M15.52,232.73 V240.48 H23.27 V232.73 H15.52 Z M23.27,232.73 V240.48 H31.03 V232.73 H23.27 Z M31.03,232.73 V240.48 H38.79 V232.73 H31.03 Z M46.55,232.73 V240.48 H54.30 V232.73 H46.55 Z M62.06,232.73 V240.48 H69.82 V232.73 H62.06 Z M77.58,232.73 V240.48 H85.33 V232.73 H77.58 Z M85.33,232.73 V240.48 H93.09 V232.73 H85.33 Z M100.85,232.73 V240.48 H108.61 V232.73 H100.85 Z M108.61,232.73 V240.48 H116.36 V232.73 H108.61 Z M116.36,232.73 V240.48 H124.12 V232.73 H116.36 Z M139.64,232.73 V240.48 H147.39 V232.73 H139.64 Z M147.39,232.73 V240.48 H155.15 V232.73 H147.39 Z M162.91,232.73 V240.48 H170.67 V232.73 H162.91 Z M178.42,232.73 V240.48 H186.18 V232.73 H178.42 Z M201.70,232.73 V240.48 H209.45 V232.73 H201.70 Z M209.45,232.73 V240.48 H217.21 V232.73 H209.45 Z M217.21,232.73 V240.48 H224.97 V232.73 H217.21 Z M224.97,232.73 V240.48 H232.73 V232.73 H224.97 Z M240.48,232.73 V240.48 H248.24 V232.73 H240.48 Z M0,240.48 V248.24 H7.76 V240.48 H0 Z M46.55,240.48 V248.24 H54.30 V240.48 H46.55 Z M69.82,240.48 V248.24 H77.58 V240.48 H69.82 Z M93.09,240.48 V248.24 H100.85 V240.48 H93.09 Z M100.85,240.48 V248.24 H108.61 V240.48 H100.85 Z M108.61,240.48 V248.24 H116.36 V240.48 H108.61 Z M139.64,240.48 V248.24 H147.39 V240.48 H139.64 Z M155.15,240.48 V248.24 H162.91 V240.48 H155.15 Z M162.91,240.48 V248.24 H170.67 V240.48 H162.91 Z M201.70,240.48 V248.24 H209.45 V240.48 H201.70 Z M248.24,240.48 V248.24 H256 V240.48 H248.24 Z M0,248.24 V256 H7.76 V248.24 H0 Z M7.76,248.24 V256 H15.52 V248.24 H7.76 Z M15.52,248.24 V256 H23.27 V248.24 H15.52 Z M23.27,248.24 V256 H31.03 V248.24 H23.27 Z M31.03,248.24 V256 H38.79 V248.24 H31.03 Z M38.79,248.24 V256 H46.55 V248.24 H38.79 Z M46.55,248.24 V256 H54.30 V248.24 H46.55 Z M69.82,248.24 V256 H77.58 V248.24 H69.82 Z M85.33,248.24 V256 H93.09 V248.24 H85.33 Z M100.85,248.24 V256 H108.61 V248.24 H100.85 Z M131.88,248.24 V256 H139.64 V248.24 H131.88 Z M162.91,248.24 V256 H170.67 V248.24 H162.91 Z M178.42,248.24 V256 H186.18 V248.24 H178.42 Z M186.18,248.24 V256 H193.94 V248.24 H186.18 Z M209.45,248.24 V256 H217.21 V248.24 H209.45 Z M224.97,248.24 V256 H232.73 V248.24 H224.97 Z "></path></svg></div><!----></div><div class="crypto-receive-step-index__input-wrapper"><div class="cs-form-element cs-form-textarea-readonly" value="0xA882a0aeD072E5E575cE15E74b95e5be9d1E8a64"><div class="cs-form-element__container"><label class="cs-form-element__control"><div class="cs-form-element__label">Your wallet address</div><div class="cs-form-element__wrapper"><div class="cs-form-element__box"><!----><div class="cs-form-textarea-readonly__textarea">0xA882a0aeD072E5E575cE15E74b95e5be9d1E8a64</div><!----></div><!----></div></label><!----></div><!----><!----></div></div><div class="cs-button-group cs-button-group--circle crypto-receive-step-index__actions"><button type="button" class="cs-button cs-button--circle"><div class="cs-button__circle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 25 24"><rect width="10.8" height="13.5" x="8.85" y="7.5" stroke="#222" stroke-width="1.5" rx="3"></rect><path stroke="#222" stroke-width="1.5" d="M15.15 5.7a2.7 2.7 0 0 0-2.7-2.7h-2.7c-2.25 0-3.375 0-4.163.573a3 3 0 0 0-.664.664C4.35 5.025 4.35 6.15 4.35 8.4v5.4a2.7 2.7 0 0 0 2.7 2.7"></path></svg></div> Copy</button><button type="button" class="cs-button cs-button--circle"><div class="cs-button__circle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#222" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m12 20.5-3.5-3.034c-2-1.966-4-3.466-4-6.903C4.5 6.387 7.857 3 12 3c4.142 0 7.5 3.387 7.5 7.563 0 3.437-4 6.903-4 6.903L12 20.5Z" clip-rule="evenodd"></path><path fill="#222" fill-rule="evenodd" d="M14 10a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z" clip-rule="evenodd"></path></svg></div> Enable Mecto</button><!----><button type="button" class="cs-button cs-button--circle"><div class="cs-button__circle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 25 24"><path stroke="#222" stroke-linecap="round" stroke-linejoin="round" d="M12.521 1.19v12.041M9.606 4.119l2.915-2.928 2.916 2.928"></path><path stroke="#222" stroke-linecap="round" stroke-width="1.5" d="M15.5 7a4 4 0 0 1 4 4v3c0 2.174 0 3.262-.355 4.12a4.667 4.667 0 0 1-2.526 2.525C15.762 21 14.674 21 12.5 21c-2.174 0-3.262 0-4.12-.355a4.667 4.667 0 0 1-2.525-2.526C5.5 17.262 5.5 16.174 5.5 14v-3a4 4 0 0 1 4-4"></path></svg></div> Share</button><!----></div><!----></div></div></div></div></div></div><!----></div><div id="error" class="error" style="display:none"><div class="error__container"><div class="error__frame"><div class="error__logo-wrapper"><img class="error__logo" src="/wallet/assets/img/logo-72b62732.svg"></div><div class="error__error"><div class="error__title">Error</div><div class="error__message">Update your browser or install Chrome on your device.</div></div></div><div class="error__copyright">© 2025 CoinSpace</div></div></div><script>try{if(!Promise)throw new Error("Promise not supported");if(!BigInt)throw new Error("BigInt not supported");if(!Proxy)throw new Error("Proxy not supported");if(!localStorage)throw new Error("localStorage not supported");if(void 0===document.createElement("script").noModule)throw new Error("ES modules not supported")}catch(o){console.error(o),document.getElementById("app").remove(),document.getElementById("error").style.display="block"}</script><!----><!----><!----></body></html>
